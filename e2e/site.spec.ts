@@ -21,3 +21,26 @@ test('Booking, edits, contact validation and privacy',async({page})=>{
 });
 test('Local event enquiry',async({page})=>{await page.goto('/en/private-dining/');await page.getByLabel('Date',{exact:true}).fill('2099-12-10');await page.getByRole('button',{name:/Continue/}).click();await page.getByRole('button',{name:'Use sample details'}).click();await page.getByRole('button',{name:/Finish demonstration/}).click();await expect(page.getByRole('status')).toContainText('Demonstration complete')});
 test('Accessibility on primary views',async({page})=>{for(const path of ['','menu/','reservations/','gallery/']){await page.goto('/en/'+path);const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations).toEqual([])}});
+
+test('Past dates stay disabled in Budapest on a mobile viewport',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.clock.setFixedTime(new Date('2031-01-15T12:00:00Z'));
+  await page.goto('/en/reservations/?menu=invalid');
+  await page.getByRole('button',{name:/Continue/}).click();
+  await expect(page.getByRole('button',{name:'2031-01-14'})).toBeDisabled();
+  await expect(page.getByRole('button',{name:'2031-01-16'})).toBeEnabled();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
+test('Editorial motion and local links on the generated site',async({page,request})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/hu/experience/');
+  const picture=page.locator('.chapter figure img').nth(2);
+  await picture.scrollIntoViewIfNeeded();
+  await expect.poll(()=>picture.evaluate(el=>getComputedStyle(el).transform)).not.toBe('none');
+  const pages=new Set<string>();
+  for(const lang of ['hu','en']){
+    await page.goto('/'+lang+'/journal/');
+    for(const href of await page.locator('a[href^="/"]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')!)))pages.add(href);
+  }
+  for(const path of pages)expect((await request.get(path)).status(),path).toBe(200);
+});
