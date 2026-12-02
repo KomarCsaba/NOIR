@@ -1,0 +1,47 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Home from '../../components/sections/Home.astro';
+import Menu from '../../components/menu/Menu';
+import Booking from '../../components/reservations/Booking';
+import Gallery from '../../components/gallery/Gallery';
+import Enquiry from '../../components/forms/Enquiry';
+import Photo from '../../components/ui/Photo.astro';
+import Motion from '../../components/animations/Motion.astro';
+import {paths,words as w,money,locale,type Lang} from '../../i18n/text';
+import {menus,dishes,pairings} from '../../content/menu/catalog';
+import {articles} from '../../content/articles/journal';
+import {team,spaces,beverages,evening} from '../../content/stories';
+import {photos} from '../../content/photos';
+import {plate} from '../../lib/images';
+export function getStaticPaths(){return (['hu','en'] as const).flatMap(lang=>[...Object.keys(paths),...articles.map(a=>'journal/'+a.slug)].map(route=>({params:{lang,route:route||undefined},props:{lang,route}})))}
+interface Props {lang:Lang;route:string}
+const {lang,route}=Astro.props,url=(p:string)=>'/'+lang+'/'+p+'/';
+const article=articles.find(a=>route==='journal/'+a.slug);
+const intros={
+'':w('Kortárs gasztronómia Budapest szívében.','Contemporary dining in the heart of Budapest.'),
+experience:w('Egy este hat pillanata, az ajtónyitástól az utolsó csésze teáig.','Six moments of an evening, from the opening door to a final cup of tea.'),
+menu:w('Gyökerek, gyümölcsök, parázs. Válogatás a NOIR téli konyhájából.','Roots, fruit and embers. A selection from the NOIR winter kitchen.'),
+'tasting-menu':w('Három út ugyanahhoz az asztalhoz. Válassz ívek, évszakok és növényi textúrák között.','Three paths to the same table. Choose between our signature sequence, the season and botanical textures.'),
+wine:w('A pohár és a tányér párbeszéde. Borok, teák és botanikai italok az este ritmusában.','A conversation between glass and plate. Wines, teas and botanical drinks follow the pace of the evening.'),
+chef:w('Három fiktív alkotó, egy közös asztal. A NOIR koncepciójának szereplői.','Three fictional hosts, one shared table. Meet the people imagined for NOIR.'),
+reservations:w('Állítsd össze az estédet a foglalási bemutatóban.','Compose your evening in our reservation demonstration.'),
+'private-dining':w('Egyetlen asztaltól a teljes étteremig. Privát vacsorák, üzleti esték és évfordulók egyedi menüvel.','From one table to the whole dining room. Private dinners, business evenings and anniversaries with a bespoke menu.'),
+gallery:w('Fény, felület, mozdulat. Részletek az étkező és a konyha világából.','Light, surface, gesture. Details from the dining room and kitchen.'),
+journal:w('Jegyzetek a konyhapultról. Fogások, próbák és a mögöttük álló döntések.','Notes from the pass. Courses, trials and the decisions behind them.'),
+contact:w('A helyszín egy belvárosi budapesti étkező koncepciója.','Our imagined setting is an intimate dining room in central Budapest.')};
+const key=route as keyof typeof paths;
+const title=article?.title[lang]??paths[key]?.[lang]??'NOIR',description=article?.paragraphs[0][lang]??intros[key]?.[lang];
+---
+<Shell {lang} {route} {title} {description}>{!route?<Home {lang}/>:<div class="wrap inner"><div class="intro"><p class="eyebrow"><i></i>NOIR · {article?article.category[lang]:'Contemporary Dining'}</p><h1>{title}</h1>{!article&&<p>{description}</p>}</div>
+{route==='menu'&&<Menu {lang} client:load/>}
+{route==='reservations'&&<Booking {lang} client:load/>}
+{route==='gallery'&&<Gallery {lang} urls={photos.map(p=>plate(p.id).src)} client:visible/>}
+{route==='experience'&&<>{evening.map(([name,body,photo])=><section class="chapter"><div><h2>{name[lang]}</h2><p>{body[lang]}</p></div><figure><Photo id={photo} {lang}/></figure></section>)}<a class="button" href={url('reservations')}>{paths.reservations[lang]} ↗</a><Motion/></>}
+{route==='tasting-menu'&&menus.map(m=><section class="series"><div class="spread"><div><p class="eyebrow">{m.courses.length} {w('fogás','courses')[lang]} · {m.duration} {w('perc','minutes')[lang]}</p><h2>{m.name}</h2><p>{m.description[lang]}</p><strong>{money(m.price,lang)}</strong></div><figure><Photo id={m.photo} {lang}/></figure></div><ol>{m.courses.map((id,i)=>{const d=dishes.find(v=>v.id===id)!;return <li class="row"><div><h3>{d.name[lang]}</h3><p>{d.description[lang]}</p></div><span>{String(i+1).padStart(2,'0')}</span></li>})}</ol><p>{pairings.slice(1).map(p=>p.name[lang]+' +'+money(p.price,lang)).join(' · ')}</p><a class="button" href={url('reservations')+'?menu='+m.id}>{paths.reservations[lang]} ↗</a></section>)}
+{route==='wine'&&beverages.map(b=><section class="chapter"><div><h2>{b.name[lang]}</h2><p>{b.note[lang]}</p></div><figure><Photo id={b.photo} {lang}/></figure></section>)}
+{route==='chef'&&team.map(t=><section class="chapter"><div><p class="eyebrow">{t.role[lang]}</p><h2>{t.name}</h2><p>{t.description[lang]}</p></div><figure><Photo id={t.photo} {lang}/></figure></section>)}
+{route==='private-dining'&&<>{spaces.map(s=><section class="chapter"><div><p class="eyebrow">{s.capacity} {w('fő','guests')[lang]}</p><h2>{s.name}</h2><p>{s.description[lang]}</p></div><figure><Photo id={s.photo} {lang}/></figure></section>)}<h2>{w('Ajánlatkérés','Plan an event')[lang]}</h2><Enquiry {lang} event client:visible/></>}
+{route==='contact'&&<><section class="spread"><div><h2>Budapest</h2><p>{w('A koncepció helyszínét egy belvárosi sétával, majd egy csendes mellékutcán át képzeltük el. A fiktív étteremnek nincs látogatható címe.','Imagine an evening walk through central Budapest and a turn into a quiet side street. This fictional dining room has no visitor address.')[lang]}</p><p>{w('Kedd–szombat 18:00–23:00. Vasárnap és hétfőn zárva.','Tuesday–Saturday 18:00–23:00. Closed Sunday and Monday.')[lang]}</p><div class="controls"><a class="under" href={url('reservations')}>{paths.reservations[lang]} ↗</a><a class="under" href={url('private-dining')}>{paths['private-dining'][lang]} →</a></div></div><figure><Photo id={2} {lang}/></figure></section><Enquiry {lang} client:visible/></>}
+{route==='journal'&&articles.map(a=><section class="chapter"><div><p class="eyebrow">{a.category[lang]} · {new Date(a.date+'T12:00Z').toLocaleDateString(locale(lang))} · 1 {w('perc','min')[lang]}</p><h2><a href={url('journal/'+a.slug)}>{a.title[lang]}</a></h2><p>{a.paragraphs[0][lang]}</p><a class="under" href={url('journal/'+a.slug)}>{w('Cikk olvasása','Read article')[lang]} →</a></div><figure><Photo id={a.photo} {lang}/></figure></section>)}
+{article&&<article class="article"><Photo id={article.photo} {lang}/><p class="eyebrow">{new Date(article.date+'T12:00Z').toLocaleDateString(locale(lang))} · 1 {w('perc','min')[lang]}</p>{article.paragraphs.map(p=><p>{p[lang]}</p>)}<h2>{w('Kapcsolódó cikkek','Related reading')[lang]}</h2>{articles.filter(a=>a!==article).slice(0,2).map(a=><p><a class="under" href={url('journal/'+a.slug)}>{a.title[lang]} →</a></p>)}</article>}
+</div>}</Shell>

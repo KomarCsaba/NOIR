@@ -1,0 +1,14 @@
+<script>
+import {gsap} from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+const media=gsap.matchMedia();
+media.add('(prefers-reduced-motion: no-preference)',()=>{
+ gsap.from('.herocopy h1',{y:18,opacity:.35,duration:.85,clearProps:'all'});
+ gsap.utils.toArray<HTMLElement>('.spread figure,.chapter figure').forEach(el=>{
+ gsap.from(el,{clipPath:'inset(5% 0 5% 0)',duration:1,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+ if(innerWidth>800)gsap.fromTo(el.querySelector('img'),{scale:1.07,yPercent:-2},{scale:1.07,yPercent:2,ease:'none',scrollTrigger:{trigger:el,scrub:true,start:'top bottom',end:'bottom top'}});
+ });
+});
+window.addEventListener('pagehide',e=>{if(!e.persisted)media.revert()},{once:true});
+</script>

@@ -13,18 +13,18 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "^3.4.2",
     "@fontsource/cormorant-garamond": "^5.2.0",
     "@fontsource/dm-sans": "^5.2.0",
     "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.16.0",
+    "astro": "7.4.14",
     "gsap": "^3.13.0",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
-    "zod": "^3.25.0"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
@@ -37,5 +37,8 @@
     "typescript-eslint": "^8.40.0",
     "tsx": "^4.20.0",
     "typescript": "~5.8.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }
