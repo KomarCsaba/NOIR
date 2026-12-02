@@ -12,12 +12,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - if: hashFiles('package-lock.json') == ''
-        run: npm install --package-lock-only
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dependency-lock
-          path: package-lock.json
       - run: npm ci
       - run: npm run check
       - run: npm run lint
@@ -31,3 +25,18 @@ jobs:
           name: portfolio
           path: docs/portfolio/*.jpg
       - run: npm audit
+
+      - name: Measure homepage performance in Chromium
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/noir-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail -s http://127.0.0.1:4321/hu/ > /dev/null
+          for profile in mobile desktop; do
+            flags=()
+            if [ "$profile" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 http://127.0.0.1:4321/hu/ "${flags[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path="/tmp/noir-$profile.json" --quiet
+            node -e "const r=require('/tmp/noir-$profile.json'); if(r.runtimeError)throw Error(r.runtimeError.message); console.log('NOIR $profile',r.categories.performance.score*100,'LCP',r.audits['largest-contentful-paint'].displayValue,'CLS',r.audits['cumulative-layout-shift'].displayValue)"
+          done
