@@ -10,6 +10,8 @@ export const closed=(date:string)=>hours.closed.includes(new Date(date+'T12:00:0
 export function slots(date:string,guests:number,menu:string,now=new Date()):ReservationSlot[]{
  const today=budapestDay(now);
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<today||closed(date)||!Number.isInteger(guests)||guests<1||guests>8)return [];
+ const parsed=new Date(date+'T12:00Z');
+ if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return [];
  const duration=menus.find(m=>m.id===menu)?.duration||90;
  const clock=Number(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now).replace(':',''));
  const seed=Number(date.replaceAll('-','')),result:ReservationSlot[]=[];

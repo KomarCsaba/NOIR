@@ -25,4 +25,4 @@ export const photos:GalleryImage[]=[{id:1,alt:w('Zellerrózsa kaporolajjal','Cel
 {id:22,alt:w('Sült sütőtök','Roasted pumpkin'),category:0},
 {id:23,alt:w('Dió','Walnuts'),category:3},
 {id:24,alt:w('Sült szilva','Roasted plum'),category:0},
-{id:25,alt:w('Csokoládélapok','Chocolate shards'),category:0}];
+{id:25,alt:w('Csokoládélapok','Chocolate shards'),category:0},{id:26,alt:w('Varga Lénárd a tálalópultnál','Lénárd Varga at the pass'),category:2},{id:27,alt:w('Barta Luca tésztát formáz','Luca Barta shaping pastry'),category:2},{id:28,alt:w('Szalai Soma az étkezőben','Soma Szalai in the dining room'),category:1},{id:29,alt:w('Boltíves étkező gyertyafényben','Arched dining room in candlelight'),category:1}];

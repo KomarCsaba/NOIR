@@ -1,14 +1,14 @@
 import {words as w,type Copy} from '../i18n/text';
 export interface TeamMember{name:string;role:Copy;description:Copy;photo:number}
 export const team:TeamMember[]=[
-{name:'Varga Lénárd',role:w('Vezető séf','Head chef'),description:w('Lénárd egyetlen alapanyaggal kezd. A zellert először nyersen, majd sütve kóstolja, és csak ezután dönti el, milyen formában találkozzon vele a vendég.','Lénárd starts with one ingredient. He tastes celeriac raw, then roasted, before deciding how a guest should first encounter it.'),photo:3},
-{name:'Barta Luca',role:w('Cukrászséf','Pastry chef'),description:w('Luca a vacsora utolsó falatját tervezi meg először. A sült szilva mellé éppen annyi diómorzsát ad, hogy két harapás között is változzon a textúra.','Luca plans the final bite first. Beside roasted plum she places just enough walnut crumb to change the texture between two spoonfuls.'),photo:17},
-{name:'Szalai Soma',role:w('Étteremvezető','Dining room manager'),description:w('Soma az asztal ritmusát figyeli. A következő fogás akkor indul, amikor a beszélgetésnek is jutott egy kis tér.','Soma reads the pace of a table. The next course leaves the kitchen once conversation has had a little room.'),photo:18}];
+{name:'Varga Lénárd',role:w('Vezető séf','Head chef'),description:w('Lénárd egyetlen alapanyaggal kezd. A zellert először nyersen, majd sütve kóstolja, és csak ezután dönti el, milyen formában találkozzon vele a vendég.','Lénárd starts with one ingredient. He tastes celeriac raw, then roasted, before deciding how a guest should first encounter it.'),photo:26},
+{name:'Barta Luca',role:w('Cukrászséf','Pastry chef'),description:w('Luca a vacsora utolsó falatját tervezi meg először. A sült szilva mellé éppen annyi diómorzsát ad, hogy két harapás között is változzon a textúra.','Luca plans the final bite first. Beside roasted plum she places just enough walnut crumb to change the texture between two spoonfuls.'),photo:27},
+{name:'Szalai Soma',role:w('Étteremvezető','Dining room manager'),description:w('Soma az asztal ritmusát figyeli. A következő fogás akkor indul, amikor a beszélgetésnek is jutott egy kis tér.','Soma reads the pace of a table. The next course leaves the kitchen once conversation has had a little room.'),photo:28}];
 export interface DiningSpace{name:string;capacity:string;description:Copy;photo:number}
 export const spaces:DiningSpace[]=[
 {name:'The Private Room',capacity:'6–12',description:w('Egyetlen tölgyfa asztal, csukható ajtó és közösen választott menüsor.','One oak table behind closed doors, with a menu chosen together.'),photo:11},
 {name:'Chef’s Table',capacity:'2–6',description:w('Hely a pult mellett, közvetlen kilátással az esti tálalásra.','Counter seats overlooking the last moments of plating.'),photo:12},
-{name:'Exclusive Restaurant Hire',capacity:'13–36',description:w('A teljes étkező egy társaságé, a fogadástól az utolsó desszertig.','The whole dining room belongs to one party, from arrival to dessert.'),photo:2}];
+{name:'Exclusive Restaurant Hire',capacity:'13–36',description:w('A teljes étkező egy társaságé, a fogadástól az utolsó desszertig.','The whole dining room belongs to one party, from arrival to dessert.'),photo:29}];
 export const evening=[
  [w('Megérkezés','Arrival'),w('Az utca zaja az ajtóban marad. Lenabrosz, egy égő gyertya és egy üres pohár vár az asztalon.','Street noise falls away at the door. Linen, a single candle and an empty glass wait at the table.'),2],
  [w('Az első falat','First bite'),w('Vékony zellerszirmok közé egy csepp kaporolaj kerül. Az első fogás hűvös és roppanós.','A drop of dill oil sits between thin celeriac petals. The first bite is cool and crisp.'),1],
