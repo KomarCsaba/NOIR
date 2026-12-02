@@ -41,7 +41,7 @@ A degusztációs menü `courses` listájába a fogások azonosítói kerülnek t
 
 ## A foglalási bemutató
 
-A vendég 1–8 főre választhat dátumot. A naptár budapesti helyi nap szerint tiltja a múltat, a vasárnapot és a hétfőt. A szimulátor a nyitvatartáson belül félórás kezdéseket vizsgál. A dátum és az idősáv meghatározza a mintaasztal méretét. Egy kezdés akkor választható, ha a társaság elfér, az időpont még jövőbeli, és a menü befejezhető zárásig. A vendégszám és dátum módosítása törli a korábbi időpontot. Ha a később kiválasztott menü túl hosszú, a felület visszalép az időpontválasztásra.
+A vendég 1–8 főre foglalhat a mai naptól a 90. napig, mindkét határnapot beleértve. A nyílbillentyűk nappal vagy héttel léptetnek, a Home és End az adott hét elérhető szélső napjára ugrik, a Page Up és Page Down hónapot vált. Az Enter vagy a Szóköz választja ki a fókuszban lévő dátumot. Az italpárosítás a menüválasztás lépésében szerkeszthető. A naptár budapesti helyi nap szerint tiltja a múltat, a vasárnapot és a hétfőt. A szimulátor a nyitvatartáson belül félórás kezdéseket vizsgál. A dátum és az idősáv meghatározza a mintaasztal méretét. Egy kezdés akkor választható, ha a társaság elfér, az időpont még jövőbeli, és a menü befejezhető zárásig. A vendégszám és dátum módosítása törli a korábbi időpontot. Ha a később kiválasztott menü túl hosszú, a felület visszalép az időpontválasztásra.
 
 A `?menu=botanical` és a többi érvényes menüazonosító előválasztást ad. Az összeg személyenként a menü és az italpárosítás ára. Az à la carte becslés a zellerrózsa, a pisztráng és a körte aktuális árából készül. A kapacitás minden látogató számára önálló szimuláció.
 
@@ -49,7 +49,7 @@ A Zod a kapcsolattartási mezőket helyileg ellenőrzi. Az űrlapok mintaadatokk
 
 ## Képek
 
-A 30 helyi WebP-kép ehhez a koncepcióhoz generált eredeti látványanyag. A séfek és vendéglátók fiktív alakok. A képek portfólióbeli bemutatásra készültek, valós éttermet vagy személyt nem dokumentálnak. Külső stockfotó vagy fotós nevéhez kötött mű nem szerepel. A kisebb galériaképek felbontása korlátozza a teljes képernyős részletességet. Az Astro képfeldolgozása a nyitóképhez különböző szélességeket készít. A kilenc portfóliókép a production buildet megnyitó Chromium képernyőmentése.
+A 30 helyi WebP-kép ehhez a koncepcióhoz generált eredeti látványanyag. A séfek és vendéglátók fiktív alakok. A képek portfólióbeli bemutatásra készültek, valós éttermet vagy személyt nem dokumentálnak. Külső stockfotó vagy fotós nevéhez kötött mű nem szerepel. A galéria külön, 360 képpont széles előnézetet használ. Megnyitáskor a nagyobb, eredeti WebP töltődik be, és a képnézegető megtartja a natív felbontás felső határát. Az Astro képfeldolgozása a nyitóképhez különböző szélességeket készít. A kilenc portfóliókép a production buildet megnyitó Chromium képernyőmentése.
 
 ## Ellenőrzés
 

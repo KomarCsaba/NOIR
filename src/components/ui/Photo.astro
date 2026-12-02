@@ -1,9 +1,12 @@
 ---
-import {Image} from 'astro:assets';
-import {photos} from '../../content/photos';
-import {plate} from '../../lib/images';
-import type {Lang} from '../../i18n/text';
-interface Props {id:number;lang:Lang}
-const {id,lang}=Astro.props;
+import { Image } from 'astro:assets';
+import { photos } from '../../content/photos';
+import { plate } from '../../lib/images';
+import type { Lang } from '../../i18n/text';
+interface Props {
+  id: number;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
 ---
-<Image src={plate(id)} alt={photos[id-1].alt[lang]} loading="lazy" decoding="async" />
+<Image src={plate(id)} alt={photos[id - 1].alt[lang]} loading="lazy" decoding="async" />

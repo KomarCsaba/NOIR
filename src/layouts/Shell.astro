@@ -1,18 +1,102 @@
 ---
 import '../styles/site.css';
-import {paths,notice,type Lang,words as w} from '../i18n/text';
+import { paths, notice, type Lang, words as w } from '../i18n/text';
 import hero from '../assets/hero.webp';
-interface Props {lang:Lang;route:string;title:string;description:string}
-const {lang,route,title,description}=Astro.props;
-const link=(p:string,l=lang)=>'/'+l+'/'+(p?p+'/':'');
-const other=lang==='hu'?'en':'hu';
-const nav=['experience','menu','chef','private-dining','contact'] as const;
+interface Props {
+  lang: Lang;
+  route: string;
+  title: string;
+  description: string;
+}
+const { lang, route, title, description } = Astro.props;
+const link = (p: string, l = lang) => '/' + l + '/' + (p ? p + '/' : '');
+const other = lang === 'hu' ? 'en' : 'hu';
+const nav = ['experience', 'menu', 'chef', 'private-dining', 'contact'] as const;
 ---
-<!doctype html><html {lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title} — NOIR Contemporary Dining</title><meta name="description" content={description}/><meta name="robots" content={import.meta.env.PUBLIC_INDEX==='true'?'index,follow':'noindex,nofollow'}/><link rel="canonical" href={new URL(link(route),Astro.site)}/>{(['hu','en'] as const).map(l=><link rel="alternate" hreflang={l} href={new URL(link(route,l),Astro.site)}/>)}<meta property="og:title" content={title+' — NOIR'}/><meta property="og:type" content="website"/><meta property="og:description" content={description}/><meta property="og:image" content={new URL(hero.src,Astro.site)}/><meta name="theme-color" content="#100f0e"/></head>
-<body><a class="skip" href="#content">{w('Ugrás a tartalomra','Skip to content')[lang]}</a><header class:list={['top',{over:!route}]}><a class="brand" href={link('')}>NOIR<span>Contemporary Dining</span></a><nav class="desktop">{nav.map(p=><a aria-current={route===p?'page':undefined} href={link(p)}>{paths[p][lang]}</a>)}</nav><div class="top-actions"><a class="lang" href={link(route,other)} lang={other}>{other.toUpperCase()}</a><a class="reserve" href={link('reservations')}>{paths.reservations[lang]} ↗</a><details class="mobile"><summary aria-label={w('Navigáció','Navigation')[lang]}>☰</summary><nav>{Object.entries(paths).map(([p,label])=><a href={link(p)}>{label[lang]}</a>)}</nav></details></div></header>
-<main id="content"><slot/></main><footer><div class="foothead"><a class="brand" href={link('')}>NOIR<span>Contemporary Dining</span></a><span>Budapest · Hungary</span></div><nav>{Object.entries(paths).map(([p,label])=><a href={link(p)}>{label[lang]}</a>)}</nav><p>{notice[lang]}</p></footer>
-<script>
-const header=document.querySelector('header');
-const update=()=>header?.classList.toggle('scrolled',window.scrollY>35);update();window.addEventListener('scroll',update,{passive:true});
-document.addEventListener('keydown',e=>{const menu=document.querySelector<HTMLDetailsElement>('.mobile');if(e.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus()}});
-</script></body></html>
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} — NOIR Contemporary Dining</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={
+        import.meta.env.PUBLIC_INDEX === 'true' ? 'index,follow' : 'noindex,nofollow'
+      }
+    />
+    <link rel="canonical" href={new URL(link(route), Astro.site)} />
+    {(['hu', 'en'] as const).map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(link(route, l), Astro.site)} />
+    ))}
+    <meta property="og:title" content={title + ' — NOIR'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(hero.src, Astro.site)} />
+    <meta name="theme-color" content="#100f0e" />
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      {w('Ugrás a tartalomra', 'Skip to content')[lang]}
+    </a>
+    <header class:list={['top', { over: !route }]}>
+      <a class="brand" href={link('')}>
+        NOIR<span>Contemporary Dining</span>
+      </a>
+      <nav class="desktop">
+        {nav.map((p) => (
+          <a aria-current={route === p ? 'page' : undefined} href={link(p)}>
+            {paths[p][lang]}
+          </a>
+        ))}
+      </nav>
+      <div class="top-actions">
+        <a class="lang" href={link(route, other)} lang={other}>
+          {other.toUpperCase()}
+        </a>
+        <a class="reserve" href={link('reservations')}>
+          {paths.reservations[lang]} ↗
+        </a>
+        <details class="mobile">
+          <summary aria-label={w('Navigáció', 'Navigation')[lang]}>☰</summary>
+          <nav>
+            {Object.entries(paths).map(([p, label]) => (
+              <a href={link(p)}>{label[lang]}</a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer>
+      <div class="foothead">
+        <a class="brand" href={link('')}>
+          NOIR<span>Contemporary Dining</span>
+        </a>
+        <span>Budapest · Hungary</span>
+      </div>
+      <nav>
+        {Object.entries(paths).map(([p, label]) => (
+          <a href={link(p)}>{label[lang]}</a>
+        ))}
+      </nav>
+      <p>{notice[lang]}</p>
+    </footer>
+    <script>
+  const header = document.querySelector('header');
+  const update = () => header?.classList.toggle('scrolled', window.scrollY > 35);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    const menu = document.querySelector<HTMLDetailsElement>('.mobile');
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+  </body>
+</html>

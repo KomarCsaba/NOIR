@@ -1,6 +1,11 @@
 ---
-import {paths} from '../i18n/text';
-import {articles} from '../content/articles/journal';
-export function getStaticPaths(){return [...Object.keys(paths).filter(Boolean),...articles.map(a=>'journal/'+a.slug)].map(shortcut=>({params:{shortcut}}))}
-return Astro.redirect('/hu/'+Astro.params.shortcut+'/');
+import { paths } from '../i18n/text';
+import { articles } from '../content/articles/journal';
+export function getStaticPaths() {
+  return [
+    ...Object.keys(paths).filter(Boolean),
+    ...articles.map((a) => 'journal/' + a.slug),
+  ].map((shortcut) => ({ params: { shortcut } }));
+}
+return Astro.redirect('/hu/' + Astro.params.shortcut + '/');
 ---
